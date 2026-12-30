@@ -1,4 +1,4 @@
-import { ArrowRight, Bell, CheckCircle2, Clock3, FilePlus2, FileText, Plus, Search, Sparkles } from "lucide-react";
+import { ArrowRight, Bell, CheckCircle2, Clock3, FilePlus2, FileText, Plus, Search, Sparkles, WifiOff } from "lucide-react";
 import { Link } from "react-router-dom";
 import { useEffect, useState } from "react";
 import api from "../services/api";
@@ -7,13 +7,14 @@ import Loader from "../components/Loader";
 import { useAuth } from "../context/AuthContext";
 
 export default function Dashboard() {
-  const { demoMode } = useAuth();
+  const { demoMode, offline, retryConnection } = useAuth();
   const [applications, setApplications] = useState([]);
   const [notifications, setNotifications] = useState([]);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState("");
+  const [retrying, setRetrying] = useState(false);
   useEffect(() => {
-    if (demoMode) {
+    if (demoMode || offline) {
       setLoading(false);
       return;
     }
@@ -21,8 +22,20 @@ export default function Dashboard() {
       .then(([apps, notes]) => { setApplications(apps.data.applications); setNotifications(notes.data.notifications); })
       .catch((requestError) => setError(requestError.message))
       .finally(() => setLoading(false));
-  }, [demoMode]);
+  }, [demoMode, offline]);
   if (loading) return <Loader />;
+  if (offline && !demoMode) {
+    async function retry() {
+      setRetrying(true);
+      await retryConnection();
+      setRetrying(false);
+    }
+    return <div className="workspace-page">
+      <div className="workspace-heading"><div><span className="eyebrow"><span className="eyebrow-line" /> YOUR EASYGOV WORKSPACE</span><h1>Your services,<br className="desktop-break" /> <em>when you’re ready.</em></h1><p>Your saved sign-in is available on this device.</p></div></div>
+      <div className="offline-dashboard-note" role="status"><WifiOff size={19} /><span>Offline right now. Your application records and online services will appear when the connection is back.</span></div>
+      <button className="button button-primary" onClick={retry} disabled={retrying}>{retrying ? "Checking connection…" : "Try again"} <ArrowRight size={15} /></button>
+    </div>;
+  }
   const pending = applications.filter((app) => !["Approved", "Rejected"].includes(app.status)).length;
   const approved = applications.filter((app) => app.status === "Approved").length;
   return <div className="workspace-page">

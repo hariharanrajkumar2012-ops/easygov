@@ -19,7 +19,7 @@ export function AuthProvider({ children }) {
     }
   });
   const [offline, setOffline] = useState(!navigator.onLine);
-  const [loading, setLoading] = useState(Boolean(localStorage.getItem("easygov_token")));
+  const [loading, setLoading] = useState(Boolean(localStorage.getItem("easygov_token")) && !user);
 
   const logout = useCallback(() => {
     localStorage.removeItem("easygov_token");
@@ -33,6 +33,7 @@ export function AuthProvider({ children }) {
   const refreshProfile = useCallback(() => {
     if (!navigator.onLine) {
       setOffline(true);
+      setLoading(false);
       return Promise.resolve();
     }
     return api.get("/auth/profile")
@@ -86,7 +87,7 @@ export function AuthProvider({ children }) {
     setOffline(false);
   }, []);
 
-  const value = useMemo(() => ({ user, loading, offline, demoMode, authenticate, authenticateDemo, logout }), [user, loading, offline, demoMode, authenticate, authenticateDemo, logout]);
+  const value = useMemo(() => ({ user, loading, offline, demoMode, authenticate, authenticateDemo, logout, retryConnection: refreshProfile }), [user, loading, offline, demoMode, authenticate, authenticateDemo, logout, refreshProfile]);
   return <AuthContext.Provider value={value}>{children}</AuthContext.Provider>;
 }
 

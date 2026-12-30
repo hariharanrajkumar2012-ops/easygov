@@ -253,6 +253,7 @@ h1, h2, h3, p { margin-top: 0; }
 .otp-change { border: 0; background: transparent; color: #1762a9; font-size: 9px; font-weight: 700; text-align: center; }
 .offline-notice { padding: 9px 20px; background: #fff5df; color: #78591d; text-align: center; font-size: 11px; border-bottom: 1px solid #f0dfb7; }
 .demo-login-note { margin: 0; color: #718294; text-align: center; font-size: 9px; line-height: 1.6; }
+.offline-dashboard-note { display: flex; align-items: center; gap: 10px; margin: 0 0 18px; padding: 14px 16px; border: 1px solid #eee1bf; border-radius: 5px; background: #fff9ea; color: #78591d; font-size: 11px; line-height: 1.6; }
 
 /* Service directory */
 .page-hero { background: #f0f5f8; padding: 57px 0 48px; }
