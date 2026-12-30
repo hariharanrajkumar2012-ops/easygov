@@ -64,6 +64,7 @@ EasyGov is a full-stack citizen services portal for submitting public-service ap
 The service directory includes Tamil Nadu certificate, ration card, welfare pension, land, transport, civil registration, police, payment, consumer, examination and scholarship categories as application-tracking modules. It does not submit data to tnesevai or another government portal unless an approved agency integration is configured.
 
 - Citizen registration and login with bcrypt-hashed passwords and signed JWT sessions.
+- The login page is cached after an online visit; a previously signed-in session can reopen offline, but a new sign-in and account data require a connection.
 - Service directory, application submission, unique application references, and a public status-only tracking lookup.
 - Private PDF/JPG/PNG uploads (5 MB each, up to 5 at a time), accessible only to their owner and administrators.
 - Citizen dashboards, application timelines, document status, notifications, and profile overview.
