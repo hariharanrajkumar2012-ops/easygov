@@ -12,7 +12,7 @@ export default function Login() {
   const [error, setError] = useState("");
   const [busy, setBusy] = useState(false);
   const [showPassword, setShowPassword] = useState(false);
-  const [method, setMethod] = useState(import.meta.env.DEV ? "email" : "otp");
+  const [method, setMethod] = useState("email");
   const [phone, setPhone] = useState("");
   const [otp, setOtp] = useState("");
   const [otpSent, setOtpSent] = useState(false);
