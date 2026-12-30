@@ -4,7 +4,7 @@ const api = axios.create({
   baseURL: import.meta.env.VITE_API_URL || (import.meta.env.PROD
     ? "https://easygov-dq5k.onrender.com/api"
     : "http://localhost:5000/api"),
-  timeout: 15000
+  timeout: 60000
 });
 
 api.interceptors.request.use((config) => {
