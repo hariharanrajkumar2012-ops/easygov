@@ -21,6 +21,7 @@ export default defineConfig(({ mode }) => {
     : undefined;
 
   return {
+    base: mode === "production" ? "/easygov/" : "/",
     plugins: [react()],
     server: { host: "0.0.0.0", port: 5173, https },
     preview: { host: "0.0.0.0", port: 5173, https }
