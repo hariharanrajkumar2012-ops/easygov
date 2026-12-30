@@ -19,7 +19,7 @@ export default function Navbar() {
         <button className="mobile-menu" onClick={() => setMenuOpen(!menuOpen)} aria-label="Toggle navigation">{menuOpen ? <X /> : <Menu />}</button>
         <div className={`nav-links ${menuOpen ? "nav-open" : ""}`}>
           <NavLink to="/services" onClick={() => setMenuOpen(false)}>Services</NavLink>
-          <a href="/#track" onClick={() => setMenuOpen(false)}>Track application</a>
+          <Link to="/#track" onClick={() => setMenuOpen(false)}>Track application</Link>
           {user ? (
             <>
               <NavLink to={user.role === "admin" ? "/admin" : "/dashboard"} onClick={() => setMenuOpen(false)}>My workspace</NavLink>

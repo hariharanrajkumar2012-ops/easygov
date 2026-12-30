@@ -96,12 +96,10 @@ The API must also be deployed; GitHub Pages cannot run the Node.js backend. To d
 
 1. Create a MongoDB Atlas database and database user. Allow connections from your Render service in the Atlas network access settings.
 2. In Render, create a **Blueprint** from this repository using `render.yaml`. Enter the Atlas connection string for `MONGODB_URI`; Render generates `JWT_SECRET`.
-3. After the API deploys, verify `https://YOUR-RENDER-SERVICE.onrender.com/api/health` returns `{"status":"ok"}`.
-4. In GitHub, open **Settings > Secrets and variables > Actions > Variables** and add:
+3. After the API deploys, verify `https://easygov-api.onrender.com/api/health` returns `{"status":"ok"}`.
+4. The production frontend defaults to `https://easygov-api.onrender.com/api`. If Render assigns a different service URL, open **Settings > Secrets and variables > Actions > Variables** in GitHub and add `VITE_API_URL` with the deployed API URL, including `/api`.
 
-   - `VITE_API_URL`: `https://YOUR-RENDER-SERVICE.onrender.com/api`
-
-Push a new commit (or rerun the Pages workflow) after setting the variable so the frontend is rebuilt with the deployed API URL. The Render blueprint configures CORS for the GitHub Pages origin.
+Push a new commit (or rerun the Pages workflow) after changing `VITE_API_URL` so the frontend is rebuilt with the deployed API URL. The Render blueprint configures CORS for the GitHub Pages origin.
 
 Render's free service uses temporary local storage, so uploaded documents may not persist across restarts. Configure persistent or external file storage before relying on document uploads in production.
 
