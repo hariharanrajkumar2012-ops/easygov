@@ -4,7 +4,7 @@ import { useState } from "react";
 import { useAuth } from "../context/AuthContext";
 
 export default function Navbar() {
-  const { user, logout } = useAuth();
+  const { user, logout, demoMode } = useAuth();
   const [menuOpen, setMenuOpen] = useState(false);
   const navigate = useNavigate();
   const exit = () => { logout(); setMenuOpen(false); navigate("/"); };
@@ -23,7 +23,7 @@ export default function Navbar() {
           {user ? (
             <>
               <NavLink to={user.role === "admin" ? "/admin" : "/dashboard"} onClick={() => setMenuOpen(false)}>My workspace</NavLink>
-              <NavLink to="/notifications" className="icon-link" aria-label="Notifications" onClick={() => setMenuOpen(false)}><Bell size={17} /></NavLink>
+              {!demoMode && <NavLink to="/notifications" className="icon-link" aria-label="Notifications" onClick={() => setMenuOpen(false)}><Bell size={17} /></NavLink>}
               <button className="nav-signin" onClick={exit}>Sign out <ArrowRight size={15} /></button>
             </>
           ) : (

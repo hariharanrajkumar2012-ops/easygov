@@ -24,8 +24,8 @@ function WorkspaceLayout() {
 }
 
 export default function App() {
-  const { user } = useAuth();
-  return <><Navbar /><Routes>
+  const { user, offline, demoMode } = useAuth();
+  return <><Navbar />{demoMode && <div className="offline-notice" role="status">Local demo mode: this is not a real account. Changes are not saved.</div>}{offline && user && <div className="offline-notice" role="status">You’re offline. Showing your saved sign-in; online-only features may be unavailable.</div>}<Routes>
     <Route path="/" element={<Home />} />
     <Route path="/services" element={<Services />} />
     <Route path="/login" element={user ? <Navigate to={user.role === "admin" ? "/admin" : "/dashboard"} replace /> : <Login />} />

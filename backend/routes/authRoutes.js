@@ -1,6 +1,6 @@
 import { Router } from "express";
 import { body } from "express-validator";
-import { login, profile, register } from "../controllers/authController.js";
+import { login, profile, register, sendOtp, verifyOtp } from "../controllers/authController.js";
 import { protect } from "../middleware/authMiddleware.js";
 
 const router = Router();
@@ -14,5 +14,12 @@ router.post("/login", [
   body("email").isEmail().withMessage("Enter a valid email address."),
   body("password").isString().notEmpty().withMessage("Enter your password.")
 ], login);
+router.post("/otp/send", [
+  body("phone").trim().matches(/^[+\d][\d\s()-]{9,}$/).withMessage("Enter a valid mobile number.")
+], sendOtp);
+router.post("/otp/verify", [
+  body("phone").trim().matches(/^[+\d][\d\s()-]{9,}$/).withMessage("Enter a valid mobile number."),
+  body("otp").trim().matches(/^\d{6}$/).withMessage("Enter the 6-digit OTP.")
+], verifyOtp);
 router.get("/profile", protect, profile);
 export default router;

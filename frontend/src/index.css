@@ -246,6 +246,13 @@ h1, h2, h3, p { margin-top: 0; }
 .auth-privacy { margin-top: 22px; display: flex; justify-content: center; align-items: center; gap: 7px; color: #8a9aa7; font-size: 8px; }
 .auth-privacy svg { color: #6ba38c; }
 .optional-label { display: inline; color: #9ba8b2; font-weight: 400; margin-left: 3px; }
+.auth-methods { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-bottom: 18px; }
+.auth-methods button { min-height: 42px; border: 1px solid #dfe6ec; border-radius: 4px; background: #fff; color: #718294; display: flex; align-items: center; justify-content: center; gap: 7px; font-size: 9px; font-weight: 700; }
+.auth-methods button.active { border-color: #1762a9; background: #edf5fb; color: #1762a9; }
+.otp-input { text-align: center; letter-spacing: .55em; font-size: 16px !important; font-weight: 700; }
+.otp-change { border: 0; background: transparent; color: #1762a9; font-size: 9px; font-weight: 700; text-align: center; }
+.offline-notice { padding: 9px 20px; background: #fff5df; color: #78591d; text-align: center; font-size: 11px; border-bottom: 1px solid #f0dfb7; }
+.demo-login-note { margin: 0; color: #718294; text-align: center; font-size: 9px; line-height: 1.6; }
 
 /* Service directory */
 .page-hero { background: #f0f5f8; padding: 57px 0 48px; }
