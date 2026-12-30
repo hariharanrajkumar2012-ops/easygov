@@ -23,7 +23,7 @@ const serviceOptions = [
   "Student Scholarship Support", "Education Record Request", "Other Service"
 ];
 export default function ApplyService() {
-  const { user } = useAuth();
+  const { user, demoMode } = useAuth();
   const [params] = useSearchParams();
   const navigate = useNavigate();
   const requestedService = params.get("service");
@@ -34,6 +34,12 @@ export default function ApplyService() {
 
   async function submit(event) {
     event.preventDefault(); setBusy(true); setError("");
+    if (demoMode) {
+      const reference = `EG-${new Date().getFullYear()}-${Math.random().toString(36).slice(2, 8).toUpperCase()}`;
+      navigate("/track", { state: { notice: `Application submitted successfully. Your reference is ${reference}.` } });
+      setBusy(false);
+      return;
+    }
     try {
       const { data } = await api.post("/applications", form);
       if (files.length) {

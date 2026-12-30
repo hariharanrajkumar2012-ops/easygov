@@ -3,6 +3,7 @@ import { Link } from "react-router-dom";
 import { useEffect, useState } from "react";
 import api from "../services/api";
 import Loader from "../components/Loader";
+import { useAuth } from "../context/AuthContext";
 
 function iconFor(title) {
   if (/document/i.test(title)) return FileCheck2;
@@ -11,13 +12,18 @@ function iconFor(title) {
 }
 
 export default function Notifications() {
+  const { demoMode } = useAuth();
   const [notifications, setNotifications] = useState([]);
   const [error, setError] = useState("");
   const [loading, setLoading] = useState(true);
   useEffect(() => {
+    if (demoMode) {
+      setLoading(false);
+      return;
+    }
     api.get("/notifications").then(({ data }) => setNotifications(data.notifications))
       .catch((requestError) => setError(requestError.message)).finally(() => setLoading(false));
-  }, []);
+  }, [demoMode]);
   async function markRead(id) {
     try {
       const { data } = await api.patch(`/notifications/${id}/read`);

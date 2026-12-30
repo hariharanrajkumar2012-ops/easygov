@@ -67,7 +67,7 @@ export default function Home() {
 
       <section className="how-section section-pad" id="how">
         <div className="container how-grid">
-          <div className="how-intro"><div className="eyebrow"><span className="eyebrow-line" /> CLEAR AT EVERY STEP</div><h2>From application<br />to answer, <em>together.</em></h2><p>No confusing process. No wondering what happens next. We’ll guide you through each step and keep you informed along the way.</p><Link to="/register" className="button button-primary">Get started today <ArrowRight size={16} /></Link><div className="how-note"><HeartHandshake size={18} /><span>Built around what citizens need.</span></div></div>
+          <div className="how-intro"><div className="eyebrow"><span className="eyebrow-line" /> CLEAR AT EVERY STEP</div><h2>From application<br />to answer, <em>together.</em></h2><p>No confusing process. No wondering what happens next. We’ll guide you through each step and keep you informed along the way.</p><Link to="/apply" className="button button-primary">Start an application <ArrowRight size={16} /></Link><div className="how-note"><HeartHandshake size={18} /><span>Built around what citizens need.</span></div></div>
           <div className="steps">{[{ n: "01", title: "Choose your service", text: "Find the certificate or service you need and see what to prepare." }, { n: "02", title: "Apply in a few steps", text: "Share your details and add documents from the comfort of home." }, { n: "03", title: "Follow every update", text: "Check progress any time. We’ll let you know when something changes." }].map((step) => <div className="step" key={step.n}><span className="step-number">{step.n}</span><div><h3>{step.title}</h3><p>{step.text}</p></div><span className="step-check"><BadgeCheck size={17} /></span></div>)}</div>
         </div>
       </section>
@@ -83,7 +83,7 @@ export default function Home() {
         </div>
       </section>
 
-      <section className="closing-section"><div className="container closing-inner"><div><span className="closing-spark">✳</span><div className="eyebrow"><span className="eyebrow-line" /> HERE WHEN YOU NEED US</div><h2>Good service should<br />feel <em>simple.</em></h2></div><div className="closing-right"><p>Let’s take the next step together. Create your free account and get started whenever you’re ready.</p><Link className="button button-primary" to="/register">Create your free account <ArrowRight size={16} /></Link></div></div></section>
+      <section className="closing-section"><div className="container closing-inner"><div><span className="closing-spark">✳</span><div className="eyebrow"><span className="eyebrow-line" /> HERE WHEN YOU NEED US</div><h2>Good service should<br />feel <em>simple.</em></h2></div><div className="closing-right"><p>Let’s take the next step together. Start your public service application whenever you’re ready.</p><Link className="button button-primary" to="/apply">Start an application <ArrowRight size={16} /></Link></div></div></section>
     </main>
   </>;
 }

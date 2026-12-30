@@ -3,8 +3,10 @@ import { useEffect, useState } from "react";
 import api from "../services/api";
 import Loader from "../components/Loader";
 import StatusBadge from "../components/StatusBadge";
+import { useAuth } from "../context/AuthContext";
 
 export default function UploadDocuments() {
+  const { demoMode } = useAuth();
   const [applications, setApplications] = useState([]);
   const [applicationId, setApplicationId] = useState("");
   const [files, setFiles] = useState([]);
@@ -14,9 +16,13 @@ export default function UploadDocuments() {
   const [busy, setBusy] = useState(false);
   const [refresh, setRefresh] = useState(0);
   useEffect(() => {
+    if (demoMode) {
+      setLoading(false);
+      return;
+    }
     api.get("/applications").then(({ data }) => { setApplications(data.applications); if (!applicationId && data.applications[0]) setApplicationId(data.applications[0].applicationId); })
       .catch((requestError) => setError(requestError.message)).finally(() => setLoading(false));
-  }, [refresh]);
+  }, [refresh, demoMode]);
   const selected = applications.find((app) => app.applicationId === applicationId);
   async function submit(event) {
     event.preventDefault(); setBusy(true); setError(""); setSuccess("");
