@@ -20,7 +20,7 @@ export default function Sidebar() {
     </>}
     <div className="sidebar-bottom">
       <div className="help-card"><ShieldCheck size={19} /><strong>Need a hand?</strong><span>Our citizen support team is here to help.</span><a href="mailto:support@easygov.gov.in">Contact support <ChevronRight size={13} /></a></div>
-      <div className="side-user"><span className="avatar">{user?.name?.slice(0, 1).toUpperCase()}</span><div><strong>{user?.name}</strong><small>{user?.role === "admin" ? "Administrator" : "Citizen account"}</small></div><button title="Sign out" onClick={() => { logout(); navigate("/"); }}><LogOut size={17} /></button></div>
+      <div className="side-user"><span className="avatar">{user?.name?.slice(0, 1).toUpperCase()}</span><div><strong>{user?.name}</strong><small>{user?.college || (user?.role === "admin" ? "Administrator" : "Citizen account")}</small></div><button title="Sign out" onClick={() => { logout(); navigate("/"); }}><LogOut size={17} /></button></div>
     </div>
   </aside>;
 }

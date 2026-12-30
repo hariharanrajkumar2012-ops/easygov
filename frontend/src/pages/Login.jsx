@@ -51,7 +51,7 @@ export default function Login() {
   async function submit(event) {
     event.preventDefault();
     if (import.meta.env.DEV) {
-      const user = { id: "local-demo-user", name: "Demo User", email: form.email, phone: "", role: "citizen" };
+      const user = { id: "local-demo-user", name: "SINDHU", email: "hariharanrajkumar2012@gmail.com", phone: "9384141613", role: "citizen", college: "PGPCET" };
       authenticateDemo(user);
       navigate("/dashboard", { replace: true });
       return;
