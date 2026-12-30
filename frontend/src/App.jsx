@@ -3,7 +3,11 @@ import { useEffect } from "react";
 import Navbar from "./components/Navbar";
 import Footer from "./components/Footer";
 import Sidebar from "./components/Sidebar";
+import ProtectedRoute from "./components/ProtectedRoute";
+import { useAuth } from "./context/AuthContext";
 import Home from "./pages/Home";
+import Login from "./pages/Login";
+import Register from "./pages/Register";
 import Dashboard from "./pages/Dashboard";
 import Services from "./pages/Services";
 import ApplyService from "./pages/ApplyService";
@@ -20,13 +24,14 @@ function WorkspaceLayout() {
 }
 
 export default function App() {
-  return <><Navbar /><Routes>
+  const { user, offline, demoMode } = useAuth();
+  return <><Navbar />{demoMode && <div className="offline-notice" role="status">Local demo mode: this is not a real account. Changes are not saved.</div>}{offline && user && <div className="offline-notice" role="status">You’re offline. Showing your saved sign-in; online-only features may be unavailable.</div>}<Routes>
     <Route path="/" element={<Home />} />
     <Route path="/services" element={<Services />} />
-    <Route path="/login" element={<Navigate to="/dashboard" replace />} />
-    <Route path="/register" element={<Navigate to="/dashboard" replace />} />
-    <Route path="/admin" element={<div className="workspace-shell"><Sidebar /><div className="workspace-content"><AdminDashboard /></div></div>} />
-    <Route path="/*" element={<WorkspaceLayout />} />
+    <Route path="/login" element={user ? <Navigate to={user.role === "admin" ? "/admin" : "/dashboard"} replace /> : <Login />} />
+    <Route path="/register" element={user ? <Navigate to="/dashboard" replace /> : <Register />} />
+    <Route element={<ProtectedRoute admin />}><Route path="/admin" element={<div className="workspace-shell"><Sidebar /><div className="workspace-content"><AdminDashboard /></div></div>} /></Route>
+    <Route element={<ProtectedRoute />}><Route path="/*" element={<WorkspaceLayout />} /></Route>
     <Route path="*" element={<Navigate to="/" replace />} />
   </Routes><Footer /></>;
 }

@@ -1,8 +1,12 @@
-import { ArrowRight, Menu, ShieldCheck, X } from "lucide-react";
-import { Link, NavLink } from "react-router-dom";
+import { ArrowRight, Bell, Menu, ShieldCheck, X } from "lucide-react";
+import { Link, NavLink, useNavigate } from "react-router-dom";
 import { useState } from "react";
+import { useAuth } from "../context/AuthContext";
 export default function Navbar() {
+  const { user, logout, demoMode } = useAuth();
   const [menuOpen, setMenuOpen] = useState(false);
+  const navigate = useNavigate();
+  const exit = () => { logout(); setMenuOpen(false); navigate("/"); };
   return (
     <header className="site-header">
       <div className="topline"><span><ShieldCheck size={14} /> Official public service portal</span><span>Secure · Simple · For everyone</span></div>
@@ -15,8 +19,18 @@ export default function Navbar() {
         <div className={`nav-links ${menuOpen ? "nav-open" : ""}`}>
           <NavLink to="/services" onClick={() => setMenuOpen(false)}>Services</NavLink>
           <Link to="/#track" onClick={() => setMenuOpen(false)}>Track application</Link>
-          <NavLink to="/dashboard" onClick={() => setMenuOpen(false)}>My workspace</NavLink>
-          <Link className="button button-primary nav-cta" to="/apply" onClick={() => setMenuOpen(false)}>Start application <ArrowRight size={15} /></Link>
+          {user ? (
+            <>
+              <NavLink to={user.role === "admin" ? "/admin" : "/dashboard"} onClick={() => setMenuOpen(false)}>My workspace</NavLink>
+              {!demoMode && <NavLink to="/notifications" className="icon-link" aria-label="Notifications" onClick={() => setMenuOpen(false)}><Bell size={17} /></NavLink>}
+              <button className="nav-signin" onClick={exit}>Sign out <ArrowRight size={15} /></button>
+            </>
+          ) : (
+            <>
+              <NavLink to="/login" onClick={() => setMenuOpen(false)}>Sign in</NavLink>
+              <Link className="button button-primary nav-cta" to="/register" onClick={() => setMenuOpen(false)}>Create account <ArrowRight size={15} /></Link>
+            </>
+          )}
         </div>
       </nav>
     </header>
