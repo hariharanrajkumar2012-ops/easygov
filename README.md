@@ -90,19 +90,19 @@ The service directory includes Tamil Nadu certificate, ration card, welfare pens
 
 ## GitHub
 
-The frontend is configured for GitHub Pages at `https://hariharanrajkumar2012-ops.github.io/easygov/`. Push changes to `main` and GitHub Actions will build and publish the site:
+The frontend is published to GitHub Pages at `https://hariharanrajkumar2012-ops.github.io/easygov/`. GitHub Actions builds it when changes are pushed to `main`.
 
-```powershell
-git add -A
-git commit -m "Deploy EasyGov frontend"
-git push origin main
-```
+The API must also be deployed; GitHub Pages cannot run the Node.js backend. To deploy it on Render:
 
-In the GitHub repository, open **Settings > Pages**, set **Source** to **GitHub Actions**, and optionally configure repository variables:
+1. Create a MongoDB Atlas database and database user. Allow connections from your Render service in the Atlas network access settings.
+2. In Render, create a **Blueprint** from this repository using `render.yaml`. Enter the Atlas connection string for `MONGODB_URI`; Render generates `JWT_SECRET`.
+3. After the API deploys, verify `https://YOUR-RENDER-SERVICE.onrender.com/api/health` returns `{"status":"ok"}`.
+4. In GitHub, open **Settings > Secrets and variables > Actions > Variables** and add:
 
-- `VITE_API_URL`: deployed backend API URL, for example `https://api.example.com/api`
-- `VITE_BASE_PATH`: repository Pages path, for example `/easygov/` (use `/` for a custom domain)
+   - `VITE_API_URL`: `https://YOUR-RENDER-SERVICE.onrender.com/api`
 
-GitHub Pages only serves the React frontend. Deploy the Node.js/MongoDB backend separately and set `VITE_API_URL` before pushing. The API URL must allow the GitHub Pages origin through `CLIENT_ORIGIN` and CORS.
+Push a new commit (or rerun the Pages workflow) after setting the variable so the frontend is rebuilt with the deployed API URL. The Render blueprint configures CORS for the GitHub Pages origin.
+
+Render's free service uses temporary local storage, so uploaded documents may not persist across restarts. Configure persistent or external file storage before relying on document uploads in production.
 
 `.env`, uploaded files, installed dependencies, and build output are excluded from Git. Never publish real environment values.
