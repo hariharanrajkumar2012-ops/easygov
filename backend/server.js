@@ -14,48 +14,7 @@ import {
 const app = express();
 
 app.disable("x-powered-by");
-
-// CORS CONFIGURATION
-const allowedOrigins = (
-  process.env.CLIENT_ORIGIN || ""
-)
-  .split(",")
-  .map(origin => origin.trim().replace(/\/$/, ""))
-  .filter(Boolean);
-
-const corsOptions = {
-  origin: (origin, callback) => {
-    if (
-      !origin ||
-      allowedOrigins.includes(origin.replace(/\/$/, ""))
-    ) {
-      return callback(null, true);
-    }
-
-    console.log("CORS BLOCKED:", origin);
-    return callback(null, false);
-  },
-
-  methods: [
-    "GET",
-    "POST",
-    "PUT",
-    "PATCH",
-    "DELETE",
-    "OPTIONS"
-  ],
-
-  allowedHeaders: [
-    "Content-Type",
-    "Authorization"
-  ],
-
-  credentials: true,
-  optionsSuccessStatus: 204
-};
-
-// Middleware
-app.use(cors(corsOptions));
+app.use(cors());
 app.use(helmet());
 app.use(express.json({ limit: "1mb" }));
 app.use(express.urlencoded({ extended: true }));
@@ -91,7 +50,6 @@ connectDB()
     app.listen(PORT, "0.0.0.0", () => {
       console.log("EasyGov API Started");
       console.log("PORT:", PORT);
-      console.log("Allowed Origins:", allowedOrigins);
     });
   })
   .catch(error => {
