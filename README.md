@@ -90,13 +90,19 @@ The service directory includes Tamil Nadu certificate, ration card, welfare pens
 
 ## GitHub
 
-The repository is ready to connect to a remote. After reviewing the files, set your remote and push:
+The frontend is configured for GitHub Pages at `https://hariharanrajkumar2012-ops.github.io/easygov/`. Push changes to `main` and GitHub Actions will build and publish the site:
 
 ```powershell
-git add .
-git commit -m "Build EasyGov citizen services portal"
-git remote add origin https://github.com/YOUR-USERNAME/EasyGov.git
-git push -u origin main
+git add -A
+git commit -m "Deploy EasyGov frontend"
+git push origin main
 ```
+
+In the GitHub repository, open **Settings > Pages**, set **Source** to **GitHub Actions**, and optionally configure repository variables:
+
+- `VITE_API_URL`: deployed backend API URL, for example `https://api.example.com/api`
+- `VITE_BASE_PATH`: repository Pages path, for example `/easygov/` (use `/` for a custom domain)
+
+GitHub Pages only serves the React frontend. Deploy the Node.js/MongoDB backend separately and set `VITE_API_URL` before pushing. The API URL must allow the GitHub Pages origin through `CLIENT_ORIGIN` and CORS.
 
 `.env`, uploaded files, installed dependencies, and build output are excluded from Git. Never publish real environment values.
