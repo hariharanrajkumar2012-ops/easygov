@@ -45,3 +45,18 @@ connectDB()
     console.error("Failed to start EasyGov API:", error.message);
     process.exitCode = 1;
   });
+const express = require("express");
+const cors = require("cors");
+
+const app = express();
+
+app.use(cors({
+    origin: true,
+    methods: ["GET", "POST", "PUT", "DELETE", "PATCH", "OPTIONS"],
+    allowedHeaders: ["Content-Type", "Authorization"]
+}));
+
+app.use(express.json());
+app.use(express.urlencoded({ extended: true }));
+
+app.options("*", cors());
