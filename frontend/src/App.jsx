@@ -1,4 +1,4 @@
-import { Navigate, Route, Routes, useLocation } from "react-router-dom";
+import { Navigate, Route, Routes, useLocation, useNavigate } from "react-router-dom";
 import { useEffect } from "react";
 import Navbar from "./components/Navbar";
 import Footer from "./components/Footer";
@@ -27,6 +27,14 @@ function WorkspaceLayout() {
 
 export default function App() {
   const { user, offline, demoMode } = useAuth();
+  const navigate = useNavigate();
+  useEffect(() => {
+    const path = new URLSearchParams(window.location.search).get("_easygov_path");
+    if (path) {
+      window.history.replaceState(null, "", import.meta.env.BASE_URL + path.replace(/^\//, ""));
+      navigate(path, { replace: true });
+    }
+  }, [navigate]);
   return <><Navbar />{demoMode && <div className="offline-notice" role="status">Local demo mode: this is not a real account. Changes are not saved.</div>}{offline && user && <div className="offline-notice" role="status">You’re offline. Showing your saved sign-in; online-only features may be unavailable.</div>}<Routes>
     <Route path="/" element={<Home />} />
     <Route path="/developer-profile" element={<DeveloperProfile />} />
