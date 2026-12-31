@@ -3,6 +3,7 @@ import { Link } from "react-router-dom";
 import { useState } from "react";
 import api from "../services/api";
 import StatusBadge from "../components/StatusBadge";
+import { developerProfile } from "../data/profile";
 
 const services = [
   { title: "Income certificate", description: "Proof of annual family income for benefits and applications.", icon: FileText, color: "lavender" },
@@ -38,13 +39,13 @@ export default function Home() {
             <h1>Government services.<br /><em>Without the runaround.</em></h1>
             <p>Apply for essential services, send documents securely, and know exactly where things stand — all in one place.</p>
             <div className="hero-actions"><Link to="/services" className="button button-white">Explore services <ArrowRight size={17} /></Link><a className="hero-text-link" href="#how">See how it works <ArrowDown size={16} /></a></div>
-            <div className="hero-trust"><div className="trust-avatars"><span>S</span><span>P</span><span>G</span><span>+</span></div><div><strong>SINDHU · PGPCET</strong><small>EasyGov project developer</small></div><span className="trust-separator" /><ShieldCheck size={18} /><span className="trust-secure">Secure public service portal</span></div>
+            <div className="hero-trust"><div className="trust-avatars"><img src={developerProfile.photo} alt={developerProfile.name} /></div><div><strong>{developerProfile.name} · {developerProfile.branch}</strong><small>{developerProfile.projectTitle} project developer</small></div><span className="trust-separator" /><ShieldCheck size={18} /><span className="trust-secure">Secure public service portal</span></div>
           </div>
           <div className="hero-art" aria-label="EasyGov application overview illustration">
             <div className="art-glow" />
             <div className="art-window">
               <div className="art-window-head"><div className="art-dots"><i /><i /><i /></div><span>YOUR APPLICATIONS</span><span className="art-window-user">S</span></div>
-              <div className="art-welcome"><div><small>MONDAY, 12 MAY</small><strong>Good morning, SINDHU <span>✦</span></strong><p>Here’s the latest on your requests.</p></div><span className="art-bell">♧</span></div>
+              <div className="art-welcome"><div><small>{developerProfile.projectTitle} PROJECT</small><strong>Welcome, {developerProfile.name} <span>✦</span></strong><p>Here’s the latest on your requests.</p></div><span className="art-bell">♧</span></div>
               <div className="art-stat-row"><div><small>ACTIVE REQUESTS</small><strong>02</strong><span>Both moving along</span></div><div><small>COMPLETED</small><strong>04</strong><span>Certificates ready</span></div></div>
               <div className="art-request"><span className="art-file"><FileCheck2 size={17} /></span><div><strong>Income certificate</strong><small>EG-2025-8F2A91 · 3 days ago</small></div><span className="art-progress"><i /></span><b>In review</b></div>
               <div className="art-request"><span className="art-file peach"><Landmark size={17} /></span><div><strong>Community certificate</strong><small>EG-2025-2C08B4 · 1 week ago</small></div><span className="art-complete"><BadgeCheck size={16} /></span><b className="complete-copy">Verified</b></div>

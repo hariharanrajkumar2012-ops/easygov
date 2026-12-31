@@ -15,7 +15,7 @@ export default function Login() {
   async function submit(event) {
     event.preventDefault();
     if (import.meta.env.DEV) {
-      const user = { id: "local-demo-user", name: "SINDHU", email: "hariharanrajkumar2012@gmail.com", phone: "9384141613", role: "citizen", college: "PGPCET" };
+      const user = { id: "local-demo-user", name: "SINDHUJA R", email: "hariharanrajkumar2012@gmail.com", phone: "9384141613", role: "citizen", college: "PGP COLLEGE OF ENGINEERING AND TECHNOLOGY NAMAKKAL AUTONOMOUS", branch: "B.TECH IT", collegeLocation: "NAMAKKAL TRICHY TAMILNADU", homeLocation: "METTUPPALAYAM TRICHY TAMILNADU" };
       authenticateDemo(user);
       navigate("/dashboard", { replace: true });
       return;
