@@ -116,5 +116,6 @@ export default function Login() {
           <button type="button" className="otp-change" onClick={() => { setOtpSent(false); setOtp(""); setDevOtp(""); }}>Change mobile number</button>
         </form>
       )}
+      {method === "email" && <Link className="auth-forgot-link" to="/forgot-password">Forgot password?</Link>}
       <div className="auth-switch">New to EasyGov? <Link to="/register">Create an account <ArrowRight size={14} /></Link></div><div className="auth-privacy"><ShieldCheck size={16} /> Your sign-in is private and secure.</div></div></div></main>;
 }

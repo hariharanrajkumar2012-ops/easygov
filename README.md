@@ -104,6 +104,8 @@ The API must also be deployed; GitHub Pages cannot run the Node.js backend. To d
 
 Push a new commit (or rerun the Pages workflow) after changing `VITE_API_URL` so the frontend is rebuilt with the deployed API URL. The API allows cross-origin requests for the frontend.
 
+Mobile OTP sign-in and SMS password reset require `TWILIO_ACCOUNT_SID`, `TWILIO_AUTH_TOKEN`, and `TWILIO_FROM_NUMBER` in the Render service environment. Add the values in Render; never commit them.
+
 Render's free service uses temporary local storage, so uploaded documents may not persist across restarts. Configure persistent or external file storage before relying on document uploads in production.
 
 `.env`, uploaded files, installed dependencies, and build output are excluded from Git. Never publish real environment values.

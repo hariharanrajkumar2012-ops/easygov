@@ -1,4 +1,4 @@
-const CACHE_NAME = "easygov-shell-v2";
+const CACHE_NAME = "easygov-shell-v3";
 const SCOPE_PATH = new URL(self.registration.scope).pathname;
 
 self.addEventListener("install", (event) => {

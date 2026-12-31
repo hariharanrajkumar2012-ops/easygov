@@ -6,6 +6,7 @@ import Sidebar from "./components/Sidebar";
 import ProtectedRoute from "./components/ProtectedRoute";
 import { useAuth } from "./context/AuthContext";
 import Home from "./pages/Home";
+import ForgotPassword from "./pages/ForgotPassword";
 import Login from "./pages/Login";
 import Register from "./pages/Register";
 import Dashboard from "./pages/Dashboard";
@@ -30,6 +31,7 @@ export default function App() {
     <Route path="/services" element={<Services />} />
     <Route path="/login" element={user ? <Navigate to={user.role === "admin" ? "/admin" : "/dashboard"} replace /> : <Login />} />
     <Route path="/register" element={user ? <Navigate to="/dashboard" replace /> : <Register />} />
+    <Route path="/forgot-password" element={user ? <Navigate to={user.role === "admin" ? "/admin" : "/dashboard"} replace /> : <ForgotPassword />} />
     <Route element={<ProtectedRoute admin />}><Route path="/admin" element={<div className="workspace-shell"><Sidebar /><div className="workspace-content"><AdminDashboard /></div></div>} /></Route>
     <Route element={<ProtectedRoute />}><Route path="/*" element={<WorkspaceLayout />} /></Route>
     <Route path="*" element={<Navigate to="/" replace />} />

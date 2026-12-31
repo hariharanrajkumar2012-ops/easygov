@@ -10,6 +10,9 @@ const userSchema = new mongoose.Schema(
     otpHash: { type: String, select: false, default: "" },
     otpExpiresAt: { type: Date, select: false },
     otpAttempts: { type: Number, select: false, default: 0 },
+    passwordResetOtpHash: { type: String, select: false, default: "" },
+    passwordResetOtpExpiresAt: { type: Date, select: false },
+    passwordResetOtpAttempts: { type: Number, select: false, default: 0 },
     role: { type: String, enum: ["citizen", "admin"], default: "citizen" }
   },
   { timestamps: true }

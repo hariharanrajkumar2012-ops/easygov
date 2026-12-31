@@ -17,3 +17,9 @@ services:
         value: https://hariharanrajkumar2012-ops.github.io
       - key: JWT_EXPIRES_IN
         value: 7d
+      - key: TWILIO_ACCOUNT_SID
+        sync: false
+      - key: TWILIO_AUTH_TOKEN
+        sync: false
+      - key: TWILIO_FROM_NUMBER
+        sync: false
