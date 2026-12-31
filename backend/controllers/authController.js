@@ -55,9 +55,18 @@ export async function register(req, res, next) {
     const errors = validationResult(req);
     if (!errors.isEmpty()) return res.status(400).json({ message: errors.array()[0].msg });
     const { name, email, password, phone = "" } = req.body;
-    if (await User.exists({ email: email.toLowerCase() })) return res.status(409).json({ message: "An account with this email already exists." });
-    const user = await User.create({ name, email, password, phone });
-    return res.status(201).json({ token: issueToken(user), user: publicUser(user) });
+    const existingUser = await User.findOne({ email: email.toLowerCase() }).select("+password");
+    if (existingUser) {
+      if (!(await existingUser.comparePassword(password))) {
+        return res.status(401).json({ message: "Email or password is incorrect." });
+      }
+      return res.json({ token: issueToken(existingUser), user: publicUser(existingUser) });
+    }
+
+    const user = new User({ name, email, password, phone });
+    const token = issueToken(user);
+    await user.save();
+    return res.status(201).json({ token, user: publicUser(user) });
   } catch (error) {
     return next(error);
   }

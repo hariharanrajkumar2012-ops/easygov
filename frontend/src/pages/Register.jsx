@@ -15,7 +15,19 @@ export default function Register() {
     try {
       const { data } = await api.post("/auth/register", form);
       authenticate(data); navigate("/dashboard", { replace: true });
-    } catch (requestError) { setError(requestError.message); }
+    } catch (requestError) {
+      if ([401, 409].includes(requestError.status)) {
+        navigate("/login", {
+          replace: true,
+          state: {
+            email: form.email,
+            notice: "Please sign in with your existing account."
+          }
+        });
+        return;
+      }
+      setError(requestError.message);
+    }
     finally { setBusy(false); }
   }
   return <main className="auth-page"><div className="auth-side"><div className="auth-side-inner"><Link to="/" className="brand brand-light"><span className="brand-mark"><span /><span /><span /></span><span className="brand-copy"><strong>easygov</strong><small>PUBLIC SERVICES, MADE SIMPLE</small></span></Link><div className="auth-side-copy"><span className="eyebrow eyebrow-light"><span className="live-dot" /> YOUR PUBLIC SERVICES, REIMAGINED</span><h1>One account.<br /><em>A lot less running around.</em></h1><p>Apply from home, keep your documents in one place, and stay in the loop from day one.</p><div className="auth-assurance"><ShieldCheck size={18} /><span>Free to join. Your details stay yours.</span></div></div><div className="auth-side-bottom">A more helpful way to access the services you count on.</div></div></div>

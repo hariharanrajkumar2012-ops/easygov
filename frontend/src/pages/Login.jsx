@@ -8,7 +8,7 @@ export default function Login() {
   const { authenticate, authenticateDemo, offline } = useAuth();
   const navigate = useNavigate();
   const location = useLocation();
-  const [form, setForm] = useState({ email: "", password: "" });
+  const [form, setForm] = useState(() => ({ email: location.state?.email || "", password: "" }));
   const [error, setError] = useState("");
   const [busy, setBusy] = useState(false);
   const [showPassword, setShowPassword] = useState(false);
@@ -96,6 +96,7 @@ export default function Login() {
   return <main className="auth-page"><div className="auth-side"><div className="auth-side-inner"><Link to="/" className="brand brand-light"><span className="brand-mark"><span /><span /><span /></span><span className="brand-copy"><strong>easygov</strong><small>PUBLIC SERVICES, MADE SIMPLE</small></span></Link><div className="auth-side-copy"><span className="eyebrow eyebrow-light"><span className="live-dot" /> A BETTER WAY TO GET THINGS DONE</span><h1>Your services.<br /><em>One simple place.</em></h1><p>Pick up right where you left off. Your applications and updates are always close by.</p><div className="auth-assurance"><ShieldCheck size={18} /><span>Your information is protected with secure sign-in.</span></div></div><div className="auth-side-bottom">Public services should be straightforward. We’re here to make them that way.</div></div></div>
     <div className="auth-form-area"><div className="auth-form-wrap"><Link to="/" className="back-home"><ArrowLeft size={15} /> Back to home</Link><span className="eyebrow"><span className="eyebrow-line" /> WELCOME BACK</span><h2>Good to see you.</h2><p className="auth-subtitle">Sign in to pick up where you left off.</p>
       {error && <div className="form-alert" role="alert">{error}</div>}
+      {method === "email" && location.state?.notice && <div className="form-success" role="status">{location.state.notice}</div>}
       {serverStatus === "checking" && <div className="auth-connection-note" role="status">Connecting to EasyGov securely… You can enter your details while the service starts.</div>}
       {serverStatus === "unavailable" && !offline && <button type="button" className="auth-connection-retry" onClick={() => warmServer()}>Retry secure connection</button>}
       {offline && <div className="auth-connection-note" role="status">You’re offline. Sign in online once to enable saved-session access on this device.</div>}
