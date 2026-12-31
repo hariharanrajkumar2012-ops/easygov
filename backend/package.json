@@ -2,10 +2,11 @@
   "name": "easygov-api",
   "version": "1.0.0",
   "private": true,
+  "main": "index.js",
   "type": "module",
   "scripts": {
-    "start": "node server.js",
-    "dev": "nodemon server.js",
+    "start": "node index.js",
+    "dev": "nodemon index.js",
     "seed:admin": "node scripts/seedAdmin.js"
   },
   "dependencies": {

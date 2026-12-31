@@ -53,6 +53,8 @@ EasyGov is a full-stack citizen services portal for submitting public-service ap
    npm run dev
    ```
 
+   To start only the API from the repository root, run `node index.js`.
+
    Open `http://localhost:5173`. The REST API listens at port `5000`; `GET /api/health` is its health check. For LAN access over HTTPS, configure the local development certificate and install `frontend/certs/EasyGovLAN-CA.cer` as a trusted root on each client device. This local development CA is not for production.
 
    Set `VITE_API_URL` in `frontend/.env` if the API is hosted elsewhere. Set `CLIENT_ORIGIN` in the backend environment to the frontend origin.
