@@ -40,6 +40,11 @@ export default function Home() {
             <p>Apply for essential services, send documents securely, and know exactly where things stand — all in one place.</p>
             <div className="hero-actions"><Link to="/services" className="button button-white">Explore services <ArrowRight size={17} /></Link><a className="hero-text-link" href="#how">See how it works <ArrowDown size={16} /></a></div>
             <div className="hero-trust"><div className="trust-avatars"><img src={developerProfile.photo} alt={developerProfile.name} /></div><div><strong>{developerProfile.name} · {developerProfile.branch}</strong><small>{developerProfile.projectTitle} project developer</small></div><span className="trust-separator" /><ShieldCheck size={18} /><span className="trust-secure">Secure public service portal</span></div>
+            <Link className="hero-developer-card" to="/developer-profile">
+              <img src={developerProfile.photo} alt={developerProfile.name} />
+              <div><small>PROJECT DEVELOPER</small><strong>{developerProfile.name}</strong><span>{developerProfile.college}</span><span>{developerProfile.branch} · {developerProfile.collegeLocation}</span></div>
+              <ArrowRight size={17} />
+            </Link>
           </div>
           <div className="hero-art" aria-label="EasyGov application overview illustration">
             <div className="art-glow" />

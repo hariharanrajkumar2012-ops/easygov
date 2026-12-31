@@ -16,6 +16,7 @@ import TrackApplication from "./pages/TrackApplication";
 import UploadDocuments from "./pages/UploadDocuments";
 import Notifications from "./pages/Notifications";
 import Profile from "./pages/Profile";
+import DeveloperProfile from "./pages/DeveloperProfile";
 import AdminDashboard from "./pages/AdminDashboard";
 
 function WorkspaceLayout() {
@@ -28,6 +29,7 @@ export default function App() {
   const { user, offline, demoMode } = useAuth();
   return <><Navbar />{demoMode && <div className="offline-notice" role="status">Local demo mode: this is not a real account. Changes are not saved.</div>}{offline && user && <div className="offline-notice" role="status">You’re offline. Showing your saved sign-in; online-only features may be unavailable.</div>}<Routes>
     <Route path="/" element={<Home />} />
+    <Route path="/developer-profile" element={<DeveloperProfile />} />
     <Route path="/services" element={<Services />} />
     <Route path="/login" element={user ? <Navigate to={user.role === "admin" ? "/admin" : "/dashboard"} replace /> : <Login />} />
     <Route path="/register" element={user ? <Navigate to="/dashboard" replace /> : <Register />} />
