@@ -21,7 +21,8 @@ function normalizePhone(phone) {
 
 function phoneLookup(phone) {
   const digits = normalizePhone(phone).replace(/\D/g, "").slice(-10);
-  return { phone: { $regex: `${digits}$` } };
+  const formattedSuffix = digits.split("").join("[^0-9]*");
+  return { phone: { $regex: `${formattedSuffix}$` } };
 }
 
 function hashOtp(code) {
